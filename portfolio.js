@@ -107,19 +107,88 @@ jobs.forEach((job, i) => {
 const cinema = document.querySelector('#cinema');
 const player = cinema.querySelector('video');
 const errorText = document.querySelector('#video-error');
-document.querySelector('.watch').addEventListener('click', event => {
-  if (!cinema.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
+const watch = document.querySelector('.watch');
+const sound = document.querySelector('#film-sound');
+const share = document.querySelector('#film-copy');
+const filmHash = '#film';
+let previousHash = '';
+let shareTimer;
+
+async function openFilm() {
+  if (cinema.open) return;
+  if (!cinema.showModal) {
+    location.replace(watch.href);
+    return;
+  }
   cinema.showModal();
   errorText.hidden = true;
+  sound.hidden = true;
+  player.muted = false;
   if (!player.src || player.error) player.src = player.dataset.src;
-  player.play().catch(error => {
-    if (error.name === 'NotAllowedError') player.focus();
-  });
+  try {
+    await player.play();
+  } catch (error) {
+    if (!cinema.open || error.name !== 'NotAllowedError') return;
+    player.muted = true;
+    try {
+      await player.play();
+    } catch {
+      if (cinema.open && !player.error) player.focus();
+    }
+  }
+}
+
+function updateSound() {
+  sound.hidden = !player.muted || !!player.error;
+  sound.textContent = player.paused ? '点击播放' : '开启声音';
+}
+for (const event of ['volumechange', 'playing', 'pause', 'error']) {
+  player.addEventListener(event, updateSound);
+}
+sound.addEventListener('click', () => {
+  player.muted = false;
+  if (!player.volume) player.volume = 1;
+  player.play().catch(() => player.focus());
+});
+share.hidden = location.protocol === 'file:';
+share.addEventListener('click', async () => {
+  const link = new URL('./', location.href);
+  link.hash = filmHash;
+  try {
+    await navigator.clipboard.writeText(link.href);
+    clearTimeout(shareTimer);
+    share.textContent = '已复制';
+    shareTimer = setTimeout(() => { share.textContent = '复制链接'; }, 2000);
+  } catch {
+    window.prompt('复制短片分享链接', link.href);
+  }
+});
+
+watch.addEventListener('click', event => {
+  if (!cinema.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  previousHash = location.hash;
+  history.replaceState(history.state, '', filmHash);
+  openFilm();
 });
 player.addEventListener('error', () => { errorText.hidden = false; });
-cinema.addEventListener('close', () => player.pause());
+cinema.addEventListener('close', () => {
+  if (cinema.open) return;
+  player.pause();
+  if (location.hash === filmHash) {
+    const page = new URL(location.href);
+    page.hash = previousHash;
+    history.replaceState(history.state, '', page.href);
+  }
+  previousHash = '';
+});
 document.querySelector('#dismiss').addEventListener('click', () => cinema.close());
 cinema.addEventListener('click', event => {
   if (event.target === cinema) cinema.close();
 });
+function syncFilm() {
+  if (location.hash === filmHash) openFilm();
+  else if (cinema.open) cinema.close();
+}
+window.addEventListener('hashchange', syncFilm);
+syncFilm();

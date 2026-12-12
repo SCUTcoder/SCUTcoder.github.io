@@ -127,6 +127,11 @@ details[open] summary svg{transform:rotate(45deg);color:var(--accent)}
 #cinema::backdrop{background:rgba(3,10,16,.92)}
 html:has(#cinema[open]){overflow:hidden}
 .film-bar{display:flex;justify-content:space-between;align-items:center;font-size:15px;height:54px;padding:0 8px 0 20px}
+.film-bar .text-link{margin-right:auto}
+.film-bar button{min-height:44px;white-space:nowrap}
+#film-sound,#film-copy{padding-inline:12px;font-size:14px}
+#film-sound,#film-copy:hover{color:var(--accent)}
+@media(max-width:475px){.film-bar .text-link span{display:none}.film-bar{font-size:14px}#film-sound,#film-copy{padding-inline:7px}}
 #dismiss{width:44px;height:44px;display:grid;place-items:center;font-size:24px}
 #dismiss svg{transform:rotate(45deg)}
 #dismiss:hover{color:#ffbc8a}
