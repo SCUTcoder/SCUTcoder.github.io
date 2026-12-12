@@ -1478,7 +1478,7 @@ code, .badge {
     }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 760px) {
     .nav-menu {
         display: none;
     }
@@ -1521,7 +1521,9 @@ code, .badge {
         border-color: rgba(217, 119, 87, 0.32);
         color: var(--anthropic-terracotta);
     }
+}
 
+@media (max-width: 600px) {
     .bento-grid {
         grid-template-columns: 1fr;
     }

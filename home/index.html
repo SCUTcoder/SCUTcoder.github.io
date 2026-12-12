@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="沿着黄昏的小路，跟着橘猫回家。一则可以滚动阅读、带有原创配乐的像素怪谈。">
+  <title>回家 · 章程</title>
+  <link rel="icon" href="cat.png">
+  <link rel="preload" href="pixel.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="story.css">
+  <script defer src="sound.js"></script>
+  <script defer src="story.js"></script>
+</head>
+<body>
+  <canvas aria-hidden="true"></canvas>
+  <header>
+    <a href="/"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M7 2H5v2H3v2H1v4h2v2h2v2h2v-2H5v-2H3V9h12V7H3V6h2V4h2z"/></svg>首页</a>
+    <button id="motion" aria-pressed="false" title="关闭晃动与动态干扰">减弱动效</button>
+    <button id="music" aria-pressed="false" aria-label="音乐"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M1 6h3V5h2V3h2v10H6v-2H4v-1H1z"/><path class="off" d="M10 5h2v2h1V5h2v2h-2v2h2v2h-2V9h-1v2h-2V9h2V7h-2z"/><path class="on" d="M10 5h1v1h1v4h-1v1h-1zM12 2h1v1h1v2h1v6h-1v2h-1v1h-1v-2h1V4h-1z"/></svg><span>开启音乐</span></button>
+  </header>
+  <main>
+    <section><h1>回家</h1><p>妈妈说，饭好了，等我回家。</p></section>
+    <section><p>橘子还是老样子。<br>一到路口，就停下来等我。</p></section>
+    <section><p>手机响了。是妈妈发来的照片。<br>橘子正趴在她膝盖上。</p></section>
+    <section><p>我停下了。<br>脚步声却又往前走了两步。</p></section>
+    <section><p>「妈，二楼窗户那儿是谁？」<br>「咱家哪来的二楼？」</p></section>
+    <section><p>妈妈打来了视频。<br>她身后，有个和我一样的人在吃饭。</p></section>
+    <section><p>它放下筷子，凑到屏幕前。</p></section>
+    <section><p>妈，别开门。<br>外面那个又来了。</p><a href="#" id="replay">再走一次</a></section>
+  </main>
+  <footer>
+    <div class="san"><svg aria-hidden="true" viewBox="0 0 13 11"><path d="M2 0h3v1h1v1h1V1h1V0h3v1h1v1h1v3h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v-1H5V9H4V8H3V7H2V6H1V5H0V2h1V1h1z"/><path d="M2 2h3v1H3v1H2z"/></svg>SAN <span>100</span></div>
+    <button id="next">向下滚动<svg aria-hidden="true" viewBox="0 0 14 8"><path d="M0 0h2v2h2v2h2v2h2V4h2V2h2V0h2v2h-2v2h-2v2H8v2H6V6H4V4H2V2H0z"/></svg></button>
+    <time>18:06</time>
+  </footer>
+</body>
+</html>
