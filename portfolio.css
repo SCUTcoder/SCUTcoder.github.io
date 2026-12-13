@@ -142,3 +142,17 @@ html:has(#cinema[open]){overflow:hidden}
 @media(max-height:740px) and (min-aspect-ratio:1/1){.bio{top:16%}.actions{margin-top:22px}.train{left:43%;width:52%}}
 @media(min-width:801px) and (max-width:900px){.tools .contact-link{display:flex;font-size:14px}.bar nav{gap:11px}.tools .light,.tools .github{width:40px}}
 @media(max-width:375px){.tools .contact-link{display:flex;margin:0;font-size:13px}.tools .github{display:none}}
+/* Campus preview loads a single still. Three.js is confined to the walk. */
+@font-face{font-family:CampusBrush;src:url('campus/brush.woff') format('woff');font-display:swap}
+.campus{background:#e6ecdf;color:#18382f}
+[data-night] .campus{background:#142f31;color:var(--ink)}
+.campus .chapter{display:grid;grid-template-columns:32% 1fr;align-items:center;gap:6%}
+.campus-intro p:first-child{color:var(--accent);font-size:14px;letter-spacing:.06em}
+.campus-intro h2{font:400 clamp(55px,5.8vw,93px)/1.12 CampusBrush,'STKaiti',serif;letter-spacing:.02em;margin:18px 0}
+.campus-intro p{max-width:18em;text-wrap:pretty}
+.campus-action{display:inline-flex;align-items:center;min-height:50px;gap:24px;padding:0 21px;color:#fff9e6;background:#234637;margin-top:28px;border-radius:4px}
+[data-night] .campus-action{color:#173b31;background:#f5e9c9}
+.campus-action:hover{transform:translateY(-2px);background:#a43123;color:white}
+.campus-picture{overflow:hidden;border-radius:3px}.campus-picture img{width:100%;transition:transform .6s var(--ease)}.campus-picture:hover img{transform:scale(1.025)}
+@media(min-width:801px) and (max-width:990px){.bar nav{gap:13px;font-size:14px}.tools .github{display:none}}
+@media(max-width:800px){.campus .chapter{grid-template-columns:1fr;gap:27px}.campus-intro p{max-width:26em}.campus-intro h2{margin:10px 0}.campus-action{margin-top:18px}.campus-picture img{aspect-ratio:1.5;object-fit:cover}}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="gaming">
+  <title>回到二高 · 深圳市第二高级中学 3D 校园漫游</title>
+  <meta name="theme-color" content="#263e40">
+  <meta name="description" content="穿上蓝白校服，从三实石前出发，在深圳市第二高级中学西丽校园走一走。">
+  <meta property="og:title" content="回到二高 · 3D 校园漫游">
+  <meta property="og:description" content="从三实石到蓝跑道，沿着记忆里的路走一遍。">
+  <meta property="og:image" content="https://scutcoder.github.io/campus/summer.webp">
+  <link rel="icon" href="../assets/train/mark.svg">
+  <link rel="preload" href="brush.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="campus.css">
+</head>
+<body>
+  <a class="skip" href="#view">跳至校园</a>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="day" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+    <symbol id="dusk" viewBox="0 0 24 24"><path d="M3 16h18M6 20h12M6 16a6 6 0 0 1 12 0M12 2v4M3 6l2 2m14 0 2-2"/></symbol>
+    <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></symbol>
+    <symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6m3-9q6 6 0 12"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.9q-1 .5-1 2M12 17v.1"/></symbol>
+    <symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+    <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="fly" viewBox="0 0 24 24"><path d="M2 9 22 2l-7 20-4-9zM11 13 22 2"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="mouse" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></symbol>
+    <symbol id="map" viewBox="0 0 24 24"><path d="m2 5 6-2 8 3 6-2v15l-6 2-8-3-6 2zm6-2v15m8-12v15"/></symbol>
+  </svg>
+  <main>
+    <section class="wrap" aria-label="深圳二高 3D 校园漫游">
+    <canvas id="view" tabindex="0" aria-label="深圳二高三维校园，可用 WASD 行走，左右方向键转身"></canvas>
+    <div class="shade"></div>
+    <header data-enter>
+      <a class="circle home" href="../index.html#campus" aria-label="返回章程的主页" title="返回主页"><svg><use href="#back"/></svg></a>
+      <div class="masthead"><h1>回到二高</h1><p>深圳市第二高级中学</p></div>
+      <div class="options">
+        <button id="light" aria-label="切换到黄昏" title="切换到黄昏"><svg><use href="#day"/></svg></button>
+        <button id="sound" aria-label="开启环境声" title="开启环境声"><svg><use href="#mute"/></svg></button>
+        <button id="expand" aria-label="全屏" title="全屏"><svg><use href="#full"/></svg></button>
+        <button id="help" aria-label="操作与说明" title="操作与说明"><svg><use href="#info"/></svg></button>
+      </div>
+    </header>
+    <button id="location" aria-label="打开校园地图" title="校园地图（M）"><canvas id="mini" width="292" height="292"></canvas><span><svg><use href="#pin"/></svg><b>三实石</b></span></button>
+    <div id="directions"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 行走</span><span><kbd>Shift</kbd> 跑步</span><span><svg><use href="#mouse"/></svg> 拖动看四周</span><button id="showmap"><kbd>M</kbd> 校园地图</button></div>
+    <div id="modes">
+      <button id="eyes" title="切换第一人称（V）"><svg><use href="#eye"/></svg><span>第一人称</span></button>
+      <button id="aerial" title="俯瞰校园（F）"><svg><use href="#fly"/></svg><span>俯瞰</span></button>
+    </div>
+    <div id="joystick" aria-hidden="true"><i></i></div>
+    <div id="loading" role="status"><span>正在走进校园…</span></div>
+    <div id="hint" role="status"></div>
+    <noscript>请开启 JavaScript 进入校园。</noscript>
+    </section>
+  </main>
+  <dialog id="atlas" aria-labelledby="atlas-title">
+    <div class="title"><h2 id="atlas-title">校园地图</h2><button aria-label="关闭地图"><svg><use href="#close"/></svg></button></div>
+    <div class="plan"><canvas id="overview" width="1056" height="638"></canvas><svg id="position" viewBox="0 0 30 36" aria-hidden="true"><path d="M15 2 28 32 15 27 2 32Z"/></svg></div>
+    <div id="places"></div>
+    <p>点选地点直接前往。蓝色箭头是你现在的位置。</p>
+  </dialog>
+  <dialog id="manual" aria-labelledby="manual-title">
+    <div class="title"><h2 id="manual-title">漫游指南</h2><button aria-label="关闭说明"><svg><use href="#close"/></svg></button></div>
+    <p>用 WASD 行走，按住 Shift 跑步。按住鼠标拖动看四周，也可以用左右方向键转身，上下方向键前进后退。</p>
+    <p>按 M 选地点，V 切换第一、第三人称，F 俯瞰校园。俯瞰时拖动旋转，滚轮或双指缩放。按 H 隐藏或显示界面。</p>
+    <p>手机用左下摇杆移动，推到边缘跑步，在右侧滑动转向。轻点小地图可以换地点。</p>
+    <h3>关于这座校园</h3>
+    <p>这是我根据<a href="https://www.sz2g.cn/xxgk/xxgk/index.html" target="_blank" rel="noopener">学校官网</a>、<a href="https://szeb.sz.gov.cn/szzkw/ztzl/gzjdxxbxtsjs/gbpg/content/post_12098920.html" target="_blank" rel="noopener">深圳市教育局的校园图</a>和 Esri World Imagery 俯视影像制作的西丽校区。建筑尺度、园林和室内细节有艺术化补绘。可漫游室外、架空层和一间示意教室。</p>
+    <p>三实石正面纹理取自<a href="https://www.sz.gov.cn/attachment/0/944/944244/9558860.jpg" target="_blank" rel="noopener">深圳市政府网站的广场实拍</a>。树皮、岩石、草地和环境光使用了 <a href="https://polyhaven.com/" target="_blank" rel="noopener">Poly Haven</a> 的 CC0 素材。广场封面由 Blender Cycles 渲染。</p>
+  </dialog>
+  <script type="module">
+    import('./walk.js').then(m=>m.start()).catch(error=>{
+      console.error(error);
+      document.querySelector('#loading').innerHTML='<span>校园暂时无法加载，请检查网络和浏览器的 WebGL 2 支持。<button onclick="location.reload()">重试</button></span>';
+      document.body.classList.add('failed');
+    });
+  </script>
+</body>
+</html>
