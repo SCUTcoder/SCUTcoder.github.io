@@ -92,14 +92,17 @@ theme.addEventListener('click', () => {
 });
 
 const memory = document.querySelector('#memory');
-const stills = [['portrait', '短片中的夜班列车与乘客'], ['voice', '交织的声音波形'], ['queue', '流动的数据阵列'], ['lights', '酒店亮起的窗户']];
 const jobs = [...document.querySelectorAll('.jobs details')];
-jobs.forEach((job, i) => {
+let currentJob = jobs[0];
+jobs.forEach(job => {
   job.addEventListener('toggle', () => {
-    if (!job.open) return;
-    const [file, alt] = stills[i];
-    memory.src = `assets/train/${file}.webp`;
-    memory.alt = alt;
+    if (!job.open && job !== currentJob) return;
+    currentJob = job.open ? job : jobs.find(item => item.open) || job;
+    const { scene, description } = currentJob.dataset;
+    const src = `assets/journey/${scene}.webp`;
+    if (memory.getAttribute('src') === src) return;
+    memory.src = src;
+    memory.alt = description;
   });
 });
 
