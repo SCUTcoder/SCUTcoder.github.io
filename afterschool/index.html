@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="gaming" />
+    <title>二高，放学后！ · 像素校园漫游</title>
+    <meta
+      name="description"
+      content="穿回蓝白校服，在像素里的深圳市第二高级中学自由散步，和老同学一起填满六页毕业纪念册。"
+    />
+    <meta name="theme-color" content="#24364a" />
+    <meta property="og:title" content="二高，放学后！" />
+    <meta property="og:description" content="三实石前见。一起走回深圳二高的夏天。" />
+    <meta property="og:image" content="https://scutcoder.github.io/afterschool/cover.png" />
+    <link rel="icon" href="badge.png" />
+    <link rel="preload" href="pixel.woff?v=home" as="font" type="font/woff" crossorigin />
+    <link rel="stylesheet" href="game.css?v=home" />
+    <script defer src="layout.js"></script>
+    <script defer src="sprites.js"></script>
+    <script defer src="game.js?v=home"></script>
+  </head>
+  <body>
+    <main>
+      <section class="wrap" data-enter aria-label="像素校园漫游">
+        <canvas
+          id="game"
+          tabindex="0"
+          aria-label="在深圳市第二高级中学漫游。方向键移动，空格互动，M 打开地图。"
+        ></canvas>
+        <header>
+          <a class="panel" id="home" href="../index.html" title="返回首页" aria-label="返回首页">
+            <svg width="32" height="32" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+              <path fill="currentColor" d="M7 1h2v1h2v2h1V2h2v4h1v1h1v3h-2v5H2v-5H0V7h1V6h2V4h2V2h2z"/>
+              <path fill="#fff3c6" d="M3 9h1V8h2V6h1V5h2v1h1v2h2v1h1v5H3z"/>
+              <path fill="#ef6543" d="M1 8h1V7h2V5h2V3h1V2h2v1h1v2h2v2h2v1h1v1h-2V8h-2V6H9V4H7v2H5v2H3v1H1z"/>
+              <path fill="#935637" d="M6 10h4v4H6z"/><path fill="#ffcd53" d="M8 12h1v1H8z"/>
+            </svg>
+            <span>首页</span>
+          </a>
+          <button class="panel status" id="time" title="切换白天和黄昏（T）" aria-label="切换白天和黄昏">
+            <canvas id="portrait" width="26" height="26"></canvas
+            ><span class="meta"
+              ><span id="where">三实石广场</span
+              ><span class="time"
+                ><img width="20" height="20" src="sun.png" alt="" id="sun" /><time>17:20</time><span id="weather">晴</span></span
+              ></span
+            >
+          </button>
+          <nav aria-label="游戏功能">
+            <button class="panel" id="album" title="毕业纪念册（B）" aria-label="毕业纪念册">
+              <img width="20" height="20" src="album.png" alt="" /><span id="progress">0/6</span>
+            </button>
+            <button class="panel" id="map" title="校园地图（M）" aria-label="校园地图">
+              <img width="20" height="20" src="map.png" alt="" />
+            </button>
+            <button class="panel" id="sound" title="打开音乐（N）" aria-label="音乐" aria-pressed="false">
+              <img width="20" height="20" src="mute.png" alt="" />
+            </button>
+            <button class="panel" id="menu" title="游戏菜单（Esc）" aria-label="游戏菜单">
+              <img width="20" height="20" src="menu.png" alt="" />
+            </button>
+          </nav>
+        </header>
+        <div id="task" hidden><span></span><button aria-label="取消跑步">×</button></div>
+        <div id="tip" role="status"></div>
+        <div id="keys">
+          <span><kbd>WASD</kbd> 移动</span><span><kbd>Shift</kbd> 跑步</span><span><kbd>空格</kbd> 互动</span
+          ><span><kbd>M</kbd> 地图</span>
+        </div>
+        <button id="action" class="panel" hidden><kbd>空格</kbd><span>互动</span></button>
+        <div id="joystick" aria-hidden="true"><i></i></div>
+        <div id="loading">
+          <h1>二高，放学后！</h1>
+          <span>正在穿上蓝白校服…</span>
+        </div>
+        <noscript>请开启 JavaScript 进入像素校园。</noscript>
+      </section>
+    </main>
+    <dialog id="sheet" class="panel" aria-labelledby="heading">
+      <div class="bar">
+        <h2 id="heading"></h2>
+        <button id="close" aria-label="关闭">×</button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+  </body>
+</html>
