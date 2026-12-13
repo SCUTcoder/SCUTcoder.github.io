@@ -456,36 +456,36 @@ function coScene(t, opts) {
 function coCtrip(t) {
   return coScene(t, {
     logo: LOGOS.ctrip, name:'携程', nameEn:'TRIP.COM GROUP', color:'#287DFA',
-    period:'2025.10 — 2026.1', role:'后端开发工程师',
-    tags:['Java','Spring Boot','MySQL','Redis','消息队列','高并发'],
-    copy:'负责机票订单核心链路重构，日均处理峰值流量 800w+，把支付回调的平均耗时从 340ms 压到 68ms。第一次真正意义上理解了什么叫"系统不会等你"。',
+    period:'2024.07 — 2024.12', role:'后端开发实习生',
+    tags:['酒店预订', '微服务', '数据库索引'],
+    copy:'一次酒店预订，要等多少次数据库查询？',
     camDir:'left'
   });
 }
 function coMeituan(t) {
   return coScene(t, {
     logo: LOGOS.meituan, name:'美团', nameEn:'MEITUAN', color:'#FFD100',
-    period:'2025.2 — 2025.9', role:'后端开发工程师',
-    tags:['Golang','分布式','微服务','Kafka','gRPC','压测'],
-    copy:'负责外卖配送调度系统的核心服务重构，将抢单链路的 P99 延迟从 210ms 降至 45ms，设计并落地骑手实时状态同步的双写降级方案，在 2025 年 618 大促中零故障扛住 3.2 倍流量峰值。',
+    period:'2025.03 — 2025.08', role:'Java 后端开发实习生',
+    tags:['实时计算', '查询优化', '并行处理'],
+    copy:'同一类查询，平均耗时从二十秒缩短到五秒。',
     camDir:'right'
   });
 }
 function coSW(t) {
   return coScene(t, {
-    logo: LOGOS.spacewalk, name:'空间漫步', nameEn:'SPACEWALK · ByteDance', color:'#00D9FF',
-    period:'2026.2 — 2026.5', role:'AI 工程师',
-    tags:['Python','LangChain','MCP','Agent','RAG','向量检索'],
-    copy:'主导搭建公司内部 AI Agent 编排平台，接入 12 个业务 MCP Server，落地旅游行程规划 RAG 流水线，让大模型第一次真正跑通了端到端的业务闭环。',
+    logo: LOGOS.spacewalk, name:'空间漫步', nameEn:'SPACEWALK', color:'#00D9FF',
+    period:'2025.09 — 2025.12', role:'Go 后端开发实习生',
+    tags:['实时对话', '流式生成', '语音合成'],
+    copy:'最后一个字还在生成，数字人已经开口。',
     camDir:'left'
   });
 }
 function coHKUST(t) {
   return coScene(t, {
-    logo: LOGOS.hkust, name:'港中文', nameEn:'CUHK · Research', color:'#F0A500',
-    period:'2025 — 2026', role:'联培研究生 · AI Infra',
-    tags:['CUDA','分布式训练','NLP','SCI Q2','国际会议','PyTorch'],
-    copy:'以联培生身份赴港，主攻大模型推理优化方向，一作发表 SCI Q2 期刊论文，完成两篇国际会议投稿，在 GPU 显存墙和推理延迟之间找到了自己的研究坐标。',
+    logo: LOGOS.hkust, name:'香港中文大学', nameEn:'CUHK', color:'#F0A500',
+    period:'2025.08 — 2026.07', role:'信息工程硕士',
+    tags:['信号', '传输', '时延'],
+    copy:'一句话从发出到被听见，时间花在了哪里？',
     camDir:'right'
   });
 }
@@ -497,18 +497,18 @@ function coHuawei(t) {
   return `<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;perspective:1000px;transform:scale(${camScale}) rotateX(${camRX}deg)">
     <div style="opacity:${epOut(t,0,.12)};transform:scale(${lerp(1.5,1,epOut(t,0,.2))})">${LOGOS.huawei}</div>
     <div style="text-align:center">
-      <div style="font-size:clamp(48px,9vw,110px);font-weight:900;color:#FF0000;text-shadow:0 0 100px #FF000088,0 0 40px #FF000044;line-height:1;transform:scale(${lerp(1.5,1,epOut(t,0,.12))});opacity:${epOut(t,0,.09)}">华为</div>
-      <div style="font-size:clamp(11px,1.4vw,16px);letter-spacing:8px;color:#484f58;font-family:monospace;margin-top:4px;opacity:${ep(t,0.3,0.8)}">HUAWEI · IAS ADS · AI INFRA</div>
+      <div style="font-size:clamp(48px,9vw,110px);font-weight:900;color:#FF0000;text-shadow:0 0 100px #FF000088,0 0 40px #FF000044;line-height:1;transform:scale(${lerp(1.5,1,epOut(t,0,.12))});opacity:${epOut(t,0,.09)}">华为引望</div>
+      <div style="font-size:clamp(11px,1.4vw,16px);letter-spacing:8px;color:#484f58;font-family:monospace;margin-top:4px;opacity:${ep(t,0.3,0.8)}">AI INFRASTRUCTURE</div>
     </div>
-    <div style="font-size:clamp(11px,1.3vw,15px);color:#8b949e;letter-spacing:3px;font-family:monospace;opacity:${ep(t,0.5,1.0)}">2023 — NOW</div>
-    <div style="font-size:clamp(14px,2vw,24px);color:#e6edf3;font-weight:500;opacity:${ep(t,0.7,1.2)};text-align:center">AI Infra 开发工程师 · 智能驾驶推理底层</div>
+    <div style="font-size:clamp(11px,1.3vw,15px);color:#8b949e;letter-spacing:3px;font-family:monospace;opacity:${ep(t,0.5,1.0)}">2026.09 — 至今</div>
+    <div style="font-size:clamp(14px,2vw,24px);color:#e6edf3;font-weight:500;opacity:${ep(t,0.7,1.2)};text-align:center">AI Infra 工程师</div>
     <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;opacity:${ep(t,1.0,1.6)}">
-      ${['昇腾','Ascend C','CANN','算子优化','显存调优','推理框架','KV Cache'].map((tag,i)=>{
+      ${['训练与推理','资源调度','集群利用率'].map((tag,i)=>{
         const top = epOut(Math.max(0,t-(1.0+i*B)),0,0.12);
         return `<span style="padding:5px 14px;border:1px solid #FF000044;border-radius:20px;font-size:clamp(11px,1.3vw,15px);color:#FF0000;font-family:monospace;opacity:${top};box-shadow:0 0 ${pulse*12}px #FF000033">${tag}</span>`;
       }).join('')}
     </div>
-    <div style="font-size:clamp(11px,1.5vw,16px);color:#8b949e;font-weight:300;opacity:${ep(t,2.2,3.2)};text-align:center;max-width:68vw;line-height:1.7">负责昇腾推理框架核心算子开发，将 LLM 推理吞吐提升 2.3×，实现 Prefill/Decode 分离调度，把 TTFT 从 1.2s 降至 340ms。在智能驾驶的毫秒级决策里，每一行 Ascend C 都直接关乎生死。</div>
+    <div style="font-size:clamp(11px,1.5vw,16px);color:#8b949e;font-weight:300;opacity:${ep(t,2.2,3.2)};text-align:center;max-width:68vw;line-height:1.7">当许多任务同时抵达，下一份算力该交给谁？</div>
   </div>`;
 }
 
@@ -521,18 +521,18 @@ function sChoice(t) {
     <div style="display:flex;align-items:center;gap:clamp(16px,4vw,48px);opacity:${ep(t,0.2,0.9)}">
       <div style="text-align:center">
         <div style="font-size:clamp(32px,6vw,72px);font-weight:900;color:#8b949e;line-height:1">北京</div>
-        <div style="font-size:clamp(10px,1.3vw,15px);color:#484f58;font-family:monospace;letter-spacing:2px;margin-top:4px">互联网大厂</div>
+        <div style="font-size:clamp(10px,1.3vw,15px);color:#484f58;font-family:monospace;letter-spacing:2px;margin-top:4px">查询优化</div>
       </div>
       <div style="width:${arrowW}px;height:3px;background:linear-gradient(90deg,#484f58,#00ffc8);border-radius:2px;position:relative;overflow:visible">
         <div style="position:absolute;right:-8px;top:-4px;color:#00ffc8;font-size:18px">▶</div>
       </div>
       <div style="text-align:center">
         <div style="font-size:clamp(32px,6vw,72px);font-weight:900;color:#00ffc8;text-shadow:0 0 60px #00ffc888;line-height:1">深圳</div>
-        <div style="font-size:clamp(10px,1.3vw,15px);color:#00ffc866;font-family:monospace;letter-spacing:2px;margin-top:4px">智能驾驶 · 华为</div>
+        <div style="font-size:clamp(10px,1.3vw,15px);color:#00ffc866;font-family:monospace;letter-spacing:2px;margin-top:4px">算力调度</div>
       </div>
     </div>
-    <div style="font-size:clamp(13px,1.8vw,22px);color:#8b949e;opacity:${ep(t,2.5,3.2)};text-align:center;max-width:70vw;line-height:1.6">有人选择待在舒适区，有人选择往更深处走一步</div>
-    <div style="font-size:clamp(12px,1.6vw,18px);color:#ffa657;opacity:${ep(t,3.5,4.2)};font-family:monospace">他选了后者。</div>
+    <div style="font-size:clamp(13px,1.8vw,22px);color:#8b949e;opacity:${ep(t,2.5,3.2)};text-align:center;max-width:70vw;line-height:1.6">以前，我追踪一条请求。</div>
+    <div style="font-size:clamp(12px,1.6vw,18px);color:#ffa657;opacity:${ep(t,3.5,4.2)};font-family:monospace">现在，我看整条队列。</div>
   </div>`;
 }
 
@@ -543,7 +543,7 @@ function sChip(t) {
   const tiltY = Math.cos(t*0.5)*8;
   const camZ  = lerp(0.85, 1.0, ep(t, 0, 1.0));
   const pulse = 0.5 + 0.5*Math.sin(t*5);
-  const words = ['昇','腾','算','力'];
+  const words = ['推','理','优','化'];
   const wi = Math.min(Math.floor(t/B), 3);
   const ws = lerp(1.4,1,epOut(Math.max(0,t-wi*B),0,0.1));
   return `<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;perspective:900px;gap:28px">
@@ -558,8 +558,8 @@ function sChip(t) {
           }).join('')}
         </svg>
         <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
-          <div style="font-size:clamp(22px,4vw,44px);color:#79c0ff;font-family:monospace;letter-spacing:4px;text-shadow:0 0 30px #79c0ff88">昇腾</div>
-          <div style="font-size:clamp(10px,1.3vw,14px);color:#484f58;letter-spacing:6px;font-family:monospace;margin-top:6px">ASCEND · AI PROCESSOR</div>
+          <div style="font-size:clamp(22px,4vw,44px);color:#79c0ff;font-family:monospace;letter-spacing:4px;text-shadow:0 0 30px #79c0ff88">KV Cache</div>
+          <div style="font-size:clamp(10px,1.3vw,14px);color:#484f58;letter-spacing:6px;font-family:monospace;margin-top:6px">PREFIX REUSE</div>
         </div>
       </div>
     </div>
@@ -571,18 +571,18 @@ function sChip(t) {
         return `<span style="font-size:clamp(28px,5vw,72px);font-weight:900;color:#79c0ff;display:inline-block;transform:scale(${sc});opacity:${wo};text-shadow:0 0 40px #79c0ff88">${w}</span>`;
       }).join('')}
     </div>
-    <div style="font-size:clamp(12px,1.5vw,18px);color:#8b949e;opacity:${ep(t,3.5,4.2)}">AI 推理的硬件语言，他选择精通</div>
+    <div style="font-size:clamp(12px,1.5vw,18px);color:#8b949e;opacity:${ep(t,3.5,4.2)}">算过的那一段，能不能留给下一次？</div>
   </div>`;
 }
 
 // ── S14: think — philosophy ──
 function sThink(t) {
   const lines = [
-    {at:0.2,  html:'AI 吃掉软件，',        c:'#e6edf3'},
-    {at:1.2,  html:'是一个正在发生的事实。', c:'#8b949e'},
-    {at:2.2,  html:'问题不是"会不会"，',   c:'#ffa657'},
-    {at:3.2,  html:'而是"你在哪一层"。',   c:'#ffa657'},
-    {at:4.2,  html:'他选择：<span style="color:#00ffc8;font-weight:700">最底层</span>。', c:'#e6edf3'},
+    {at:0.2,  html:'两个智能体，', c:'#e6edf3'},
+    {at:1.2,  html:'读同一份长文档。', c:'#8b949e'},
+    {at:2.2,  html:'一边有缓存，要等。', c:'#ffa657'},
+    {at:3.2,  html:'一边空闲，要重算。', c:'#ffa657'},
+    {at:4.2,  html:'哪边<span style="color:#00ffc8;font-weight:700">先开口</span>？', c:'#e6edf3'},
   ];
   const vis = lines.filter(l=>t>=l.at);
   const camScale = lerp(1.04, 1.0, ep(t, 0, 2.0));
@@ -609,7 +609,7 @@ function sEnd(t) {
     </div>
     <div style="width:min(580px,80vw);height:2px;background:linear-gradient(90deg,transparent,#79c0ff,#00ffc8,#ffa657,transparent);opacity:${ep(t,0.9,1.6)}"></div>
     <div style="display:flex;gap:clamp(16px,3vw,32px);opacity:${ep(t,1.2,2.0)};flex-wrap:wrap;justify-content:center">
-      ${['AI Infra','智能驾驶','推理框架','昇腾生态'].map((tag,i) => {
+      ${['AI Infra','推理优化','分布式调度','多智能体协作'].map((tag,i) => {
         const top = epOut(Math.max(0,t-1.2-i*0.3),0,0.18);
         return `<span style="font-size:clamp(12px,1.5vw,17px);color:#8b949e;font-family:monospace;opacity:${top}">${tag}</span>`;
       }).join('<span style="color:#30363d;opacity:${ep(t,1.2,2.0)}"> / </span>')}
@@ -633,7 +633,7 @@ function getScene(id, t) {
     case 'books':     return sBooks(t);
     case 'term':      return sTerm(t);
     case 'data':      return sData(t);
-    case 'co_scut':   return coScene(t, {logo:LOGOS.scutu, name:'华南理工', nameEn:'SCUT · 2021—2025', color:'#FFD700', period:'2021 — 2025', role:'计算机科学与工程 · 本科', tags:['C','C++','Python','数据结构','算法','转型'], copy:'从高分子材料横跨到计算机，用四年时间重建了自己的知识体系。力扣 372 题，牛客 525 题，每一道都是用凌晨五点换来的。', camDir:'right'});
+    case 'co_scut':   return coScene(t, {logo:LOGOS.scutu, name:'华南理工', nameEn:'SCUT', color:'#FFD700', period:'2021.09 — 2025.07', role:'高分子材料工程 · 计算机科学与技术第二学位', tags:['超疏水材料','显微图像','计算机视觉'], copy:'在显微镜下，材料和计算机有了交集。', camDir:'right'});
     case 'co_ctrip':  return coCtrip(t);
     case 'co_meituan':return coMeituan(t);
     case 'co_sw':     return coSW(t);
