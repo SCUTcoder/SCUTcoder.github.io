@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10151a">
+  <meta name="description" content="我的 2026 年度总结 PV">
+  <title>我的 2026 · 年度总结 PV</title>
+  <style>
+    :root { color-scheme: dark; --bg:#10151a; --ink:#f4f1ea; --muted:#aeb5b7; --accent:#f0b76a; --line:rgba(244,241,234,.16); }
+    * { box-sizing:border-box; }
+    html,body { min-height:100%; margin:0; }
+    body { display:grid; place-items:center; padding:clamp(20px,5vw,64px); overflow-x:hidden; background:radial-gradient(circle at 15% 10%,rgba(240,183,106,.16),transparent 30%),radial-gradient(circle at 84% 82%,rgba(84,126,154,.19),transparent 34%),var(--bg); color:var(--ink); font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif; }
+    .shell { width:min(1120px,100%); }
+    .eyebrow { display:flex; align-items:center; gap:12px; margin-bottom:18px; color:var(--accent); font-size:12px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; }
+    .eyebrow::before { content:""; width:38px; height:1px; background:var(--accent); }
+    h1 { margin:0; font-size:clamp(42px,9vw,108px); font-weight:800; letter-spacing:-.06em; line-height:.92; }
+    .lede { max-width:560px; margin:22px 0 34px; color:var(--muted); font-size:clamp(15px,2.2vw,19px); line-height:1.7; }
+    .frame { position:relative; overflow:hidden; border:1px solid var(--line); border-radius:22px; background:#050708; box-shadow:0 24px 80px rgba(0,0,0,.34); }
+    video { display:block; width:100%; height:auto; aspect-ratio:16/9; background:#050708; }
+    .footer { display:flex; justify-content:space-between; gap:16px; margin-top:18px; color:var(--muted); font-size:12px; letter-spacing:.04em; }
+    @media (max-width:560px) { body { padding:22px 16px 28px; place-items:start center; } .eyebrow { margin-top:18px; } .lede { margin-top:18px; margin-bottom:24px; } .frame { border-radius:14px; } .footer { flex-direction:column; gap:6px; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="eyebrow">Annual recap · 2026</div>
+    <h1>我的 2026</h1>
+    <p class="lede">把这一年的片段、灵感与成长，剪成一段属于自己的影像。</p>
+    <div class="frame">
+      <video controls playsinline preload="metadata" poster="poster.jpg">
+        <source src="my2026.mp4" type="video/mp4">
+        你的浏览器暂不支持 HTML5 视频播放。
+      </video>
+    </div>
+    <div class="footer"><span>MY 2026 · YEAR IN REVIEW</span><span>1080p source · web edition 720p</span></div>
+  </main>
+</body>
+</html>
